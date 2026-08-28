@@ -44,3 +44,5 @@ No fixed end goal yet — the point is to build the engine and let iteration sur
 - Run mode: manual (`./.venv/bin/python main.py`), no cron yet.
 - Anthropic key: project has its own `.env` (gitignored, via python-dotenv), separate from the key in Cline's VS Code settings — not yet created since the reporter doesn't use the LLM currently.
 - Open question: how many days of RSS history are needed before spike detection produces a meaningful first real signal — need to just keep running it daily and observe.
+- Confirmed 2026-08-27: no true backtest is possible — these RSS feeds only expose current items (no historical replay), and Wayback Machine has no archived snapshots of these specific feed URLs. Real history has to be built by running `main.py` daily going forward. A synthetic-backdate DB hack was considered (copy today's real counts into fake past dates) but explicitly not built — would only prove the code runs, not that detection works on real trends; low value, skipped to save budget.
+- First manual snapshot report written to `output/2026-08-27-trend-report.md` (raw top terms per source, day 1, not an algorithmic spike report — none possible yet).
