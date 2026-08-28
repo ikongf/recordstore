@@ -30,12 +30,19 @@ def generate_report(spikes: List[Spike]) -> str:
     return "\n".join(lines)
 
 
-def generate_report_llm(spikes: List[Spike]) -> str:
+def generate_report_llm(
+    spikes: List[Spike],
+    domain: str = "Fashion & Beauty",
+    context: str = None
+) -> str:
     """LLM-based synthesis across spikes (Anthropic API, real cost).
 
-    Not wired into main.py for v0 -- kept here as a documented future
-    option once template-based reporting has proven the pipeline out.
     Requires ANTHROPIC_API_KEY set in a project-local .env file.
+    
+    Args:
+        spikes: List of detected Spike objects
+        domain: Domain name (e.g., "Fashion & Beauty", "Fantasy Premier League")
+        context: Optional custom context to guide LLM interpretation
     """
     from anthropic import Anthropic
     from dotenv import load_dotenv
@@ -49,19 +56,24 @@ def generate_report_llm(spikes: List[Spike]) -> str:
             "ANTHROPIC_API_KEY not set. Copy .env.example to .env and fill in your key."
         )
 
-    lines = ["Here are terms/phrases whose mention frequency across fashion "
-             "and beauty publication feeds has spiked well above their "
-             "recent baseline:\n"]
+    # Default context for fashion if none provided
+    if context is None:
+        context = (
+            f"Here are terms/phrases whose mention frequency in {domain} "
+            "has spiked well above their recent baseline."
+        )
+
+    lines = [context + "\n"]
     for s in spikes:
         lines.append(
-            f"- \"{s.term}\" (source: {s.source}): appeared in {s.today_count} "
-            f"articles today vs. a baseline average of {s.baseline_avg:.1f} "
+            f"- \"{s.term}\" (source: {s.source}): {s.today_count} "
+            f"mentions today vs. baseline {s.baseline_avg:.1f} "
             f"({s.ratio:.1f}x increase)"
         )
     lines.append(
-        "\nWrite a short, plain-text trend report (a few sentences per "
-        "notable spike, no headers/markdown) summarizing what appears to "
-        "be emerging and why it might matter. Be direct and skip filler."
+        "\nWrite a short, plain-text report (a few sentences per "
+        "notable spike, no headers/markdown) synthesizing the patterns and "
+        "explaining what's significant. Be direct and skip filler."
     )
     prompt = "\n".join(lines)
 

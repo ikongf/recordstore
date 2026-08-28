@@ -31,7 +31,7 @@ Building a modular pipeline that watches for early-stage trends across arbitrary
 
 Architecture is four decoupled layers so today's toy build can grow without a rewrite: (1) source connectors — small, swappable modules that each watch one signal (a subreddit, a hashtag feed, a price/stats API); (2) detector — domain-agnostic logic for spotting meaningful change/velocity in a source's data; (3) reporter — LLM step that turns a detected change into a readable writeup; (4) trigger/action — an IFTTT-style layer deciding what happens when a detector fires (write to a report, alert me, or eventually feed another system — e.g., travel-deal or award-chart monitoring).
 
-No fixed end goal yet — the point is to build the engine and let iteration surface the roadmap. Explicitly avoid building this as a SaaS-style product that's just a thin LLM wrapper — the durable value has to be the pipeline/data, not exposed model access. Possible future directions (not committed): letting others define their own connector "recipes," a report product for others, tie-ins to personal travel-arbitrage/deal-hunting.
+**North Star (clarified 2026-08-27):** Build a **niche trend aggregator and content discovery engine** that detects what specific communities (geolocation, subculture, interest group) are actually wearing/doing/watching—then synthesizes that into publishable content (blog posts, feeds, social captions). Example: detect emerging silhouettes/colors/materials in Tokyo, Paris, Milan, Brooklyn street style separately, publish curated feeds per city. This is *not* a generic trend detector for general audiences (Google Trends competitor) — it's a specialized signal aggregator for content creators, style insiders, investors, etc. Durable value is the data/pipeline and publishable insights, not exposed model access.
 
 **Status (as of 2026-08-27): v0 built and committed, working end-to-end.**
 - Domain picked: fashion/beauty trend velocity (rejected soccer/finance as too evergreen; travel/points considered but shelved in favor of fashion/beauty). Rationale: need something that changes fast and is genuinely hard to track manually, better than raw Google Trends.
@@ -46,5 +46,44 @@ No fixed end goal yet — the point is to build the engine and let iteration sur
 - Open question: how many days of RSS history are needed before spike detection produces a meaningful first real signal — need to just keep running it daily and observe.
 - Confirmed 2026-08-27: no true backtest is possible — these RSS feeds only expose current items (no historical replay), and Wayback Machine has no archived snapshots of these specific feed URLs. Real history has to be built by running `main.py` daily going forward. A synthetic-backdate DB hack was considered (copy today's real counts into fake past dates) but explicitly not built — would only prove the code runs, not that detection works on real trends; low value, skipped to save budget.
 - First manual snapshot report written to `output/2026-08-27-trend-report.md` (raw top terms per source, day 1, not an algorithmic spike report — none possible yet).
-- My assessment of the day-1 snapshot (2026-08-27): flagged as a possible bust, or at least needing refinement. "Dolly Parton" was just a news-death spike (one-off, not an accelerating trend), and "hair"/"beauty" are generic evergreen category nouns the stopword list doesn't filter. Open question for next session: can/should the detector distinguish sustained-acceleration trends from one-off news spikes, and should the stopword/filter list be extended to exclude generic category nouns (vs. specific product/brand/style terms)? Not yet decided whether to refine this approach or reconsider it.
-- Paused mid-project (2026-08-27) — resuming later, and separately plan to try the same build with GitHub Copilot Free for comparison per this workspace's stated purpose.
+- My assessment of the day-1 snapshot (2026-08-27): flagged as a possible bust, or at least needing refinement. "Dolly Parton" was just a news-death spike (one-off, not an accelerating trend), and "hair"/"beauty" are generic evergreen category nouns the stopword list doesn't filter.
+
+## Session Notes (2026-08-27 afternoon)
+
+**Problem discussion:** v0's RSS feeds are mixed (not geolocation-specific) and detector emits generic noise ("hair", "beauty") + one-off news spikes ("Dolly Parton"). Day 1 looked like a bust until clarifying the actual north star.
+
+**Key clarification:** This isn't a "spot trends faster than Google Trends" tool. It's a **content aggregator** for niche communities — detecting what's emerging in Tokyo vs. Paris vs. Milan vs. Brooklyn separately, synthesizing into publishable insights. Applications: content feeds, blog posts, newsletters, investment signals, retail scouting, etc. (TBD by use case).
+
+**Refined roadmap (see `research/product-vision.md` for full details):**
+- **Phase 1 (This week):** Clean detector for fashion. Extend stopword list (filter generic category nouns), add multi-day acceleration filter (reduce one-off news spikes). Goal: detector is usable.
+- **Phase 2 (2-3 weeks):** Validate signal in fashion. Run daily, accumulate 10-14 days of history, build semantic grouping layer (silhouette families, materials, etc.). Goal: weekly output feels genuinely interesting.
+- **Phase 3 (Following week):** Generalize. Add second domain connector (music, sports, finance, other). Run detector with zero/minimal tuning. Goal: prove engine is portable.
+- **Phase 4+ (TBD):** Pick product form (newsletter, blog, API, feed, app, other), set up publishing pipeline.
+
+**Next steps:** Start Phase 1 — extend stopword list and add multi-day acceleration filter. No code written yet; just strategy and documentation. Separate plan: later, rebuild same pipeline with GitHub Copilot Free for comparison.
+
+another note:
+something like this might be the pattern for our engine:
+MONITOR
+  ↓
+Sources
+  ↓
+Ingestion
+  ↓
+Normalization
+  ↓
+Entity / topic extraction
+  ↓
+Deduplication + clustering
+  ↓
+Time-series aggregation
+  ↓
+Anomaly / velocity detection
+  ↓
+Trend scoring
+  ↓
+Evidence collection
+  ↓
+EVENT
+  ↓
+IFTTT TYPE ACTION such as publishing somewhere
