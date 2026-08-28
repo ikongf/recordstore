@@ -70,6 +70,13 @@ Architecture is four decoupled layers so today's toy build can grow without a re
 - Findings are recorded in `reports/fpl/2026-08-28-findings.md`. There is no early Bench Boost finding yet; the data source must be fixed before interpreting FPL patterns.
 - Current FPL blocker: replace or improve the PL news source (static FPL source, usable API, or JavaScript rendering). Keep the implementation simple and avoid treating navigation labels as evidence.
 
+## Session Notes (2026-08-28 Product Hunt experiment)
+
+- Pivoted the second side quest from FPL to Product Hunt after the PL connector's JavaScript parsing failure.
+- Confirmed the Product Hunt GraphQL token works with one small request. Added `ProductHuntConnector` and `producthunt_main.py`; each manual run makes one request for 20 recent posts, prints only `name`, `tagline`, `votes`, `url`, and `launch_date`, and saves a dated JSON snapshot under `data/producthunt/`.
+- The first snapshot showed a broad AI-agent theme across products. This is a cross-sectional observation, not yet a useful trend finding. Do not spend LLM credits analyzing it until 3-5 daily snapshots exist.
+- Plan: rerun manually once per day or so for 3-5 days, avoiding rapid calls, pagination, retries, and unnecessary API usage. Then compare repeated and newly accelerating terms, vote changes, and whether taglines contain enough signal beyond broad categories.
+
 another note:
 something like this might be the pattern for our engine:
 MONITOR
