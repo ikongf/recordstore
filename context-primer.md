@@ -62,6 +62,14 @@ Architecture is four decoupled layers so today's toy build can grow without a re
 
 **Next steps:** Start Phase 1 — extend stopword list and add multi-day acceleration filter. No code written yet; just strategy and documentation. Separate plan: later, rebuild same pipeline with GitHub Copilot Free for comparison.
 
+## Session Notes (2026-08-28 FPL experiment)
+
+- Added an FPL experiment alongside the fashion pipeline. `fpl_main.py` reuses the connector, n-gram detector, SQLite storage, and reporter layers with a 7-day baseline, 2-day history gate, minimum count 2, and 2.5x ratio threshold.
+- Added `FPLNewsConnector` in `connectors/reddit.py` after Reddit's unauthenticated API returned 403. The connector can fetch `premierleague.com/en/news` without auth, but the static HTML contains navigation headings rather than dynamically rendered article content.
+- The first FPL run on 2026-08-28 completed ingestion: 6 extracted items and 20 stored terms. The terms were menu labels such as `latest news`, `fantasy premier`, `clubs`, and `media releases`; no player, injury, chip, or strategy signal was found. Spike detection correctly skipped because there were 0 prior history days.
+- Findings are recorded in `reports/fpl/2026-08-28-findings.md`. There is no early Bench Boost finding yet; the data source must be fixed before interpreting FPL patterns.
+- Current FPL blocker: replace or improve the PL news source (static FPL source, usable API, or JavaScript rendering). Keep the implementation simple and avoid treating navigation labels as evidence.
+
 another note:
 something like this might be the pattern for our engine:
 MONITOR
