@@ -22,5 +22,3 @@ Product Hunt side quest: confirmed API token works; one live call returned 20 pr
 ### 2026-08-29, 18:50 local — Copilot Agent
 Corrected note: the second Product Hunt fetch created a new `data/producthunt/2026-08-29.json` snapshot, while the earlier `2026-08-28.json` file remained intact. The important rule still stands: keep the 429-second spacing and only create a new dated file when the source date changes.
 
-### 2026-08-29, 21:20 local — Copilot
-Built the first Checkpoint A record-store prototype in `recordstore/story-19a-first-record/`: single album render on screen as a physical sleeve object, with a stable local SVG cover to avoid broken remote assets. Scope kept deliberately narrow: no flip yet, no bin, no API calls.
