@@ -1,0 +1,17 @@
+# Standup Log
+
+Daily brief updates from all agents working on Trend Radar. Append new entries at the bottom; don't rewrite history.
+
+---
+
+### 2026-08-27, ~23:00 EDT — Cline (Claude)
+Built Trend Radar v0 end-to-end: RSS connectors (Allure, Refinery29, Harper's Bazaar), SQLite storage, open n-gram keyword detector (document-frequency based), free template reporter, orchestrated via `main.py`. Reddit's unauthenticated API confirmed blocked (403) — pivoted to RSS. Ran clean, zero cost, committed. Wrote day-1 raw snapshot to `output/2026-08-27-trend-report.md`.
+
+### 2026-08-27, afternoon — Cline (Claude)
+Reviewed day-1 snapshot: flagged as possible bust — "Dolly Parton" was a one-off news-death spike, not a trend; "hair"/"beauty" are generic evergreen nouns the stopword list misses. Clarified north star: niche trend aggregator + content discovery engine (per-city/subculture signal), not a Google Trends competitor. Documented refined 4-phase roadmap in primer/`research/product-vision.md`. No code changes.
+
+### 2026-08-28 — (other agent) FPL side quest
+Built `fpl_main.py` + PL news connector reusing existing detector/storage/reporter layers. premierleague.com is JS-rendered — scraper only captured nav/menu labels, no real article content. Findings documented honestly in `reports/fpl/2026-08-28-findings.md`; no false signal claimed.
+
+### 2026-08-29 — Cline (Claude)
+Reviewed FPL findings: confirmed it's a source-access wall (JS rendering), not a tuning problem — same class of issue as the earlier Reddit block. Flagged: `connectors/reddit.py` now misleadingly contains FPL scraping code (needs rename); `fpl_main.py` silently reverted to LLM-based reporting by default, contradicting the earlier free-template-first decision — needs explicit re-approval before it runs for real. Discussed that atomic n-gram terms (e.g. "Dolly"/"Parton") can't distinguish real trends from one-off news or cluster related concepts — agreed an LLM interpretation layer will likely be needed on top of the cheap statistical spike-candidate filter. No code changes this session.
