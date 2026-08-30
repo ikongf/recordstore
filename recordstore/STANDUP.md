@@ -17,3 +17,14 @@ Also completed the first 19B subtask in a minimal pass: a static overlapping rec
 
 This is the handoff state: the next agent should continue with the click-to-pull-forward interaction on the same six-record set, keeping the same visual structure and the local-art caching rule intact. Stop here; do not expand scope or chase the full 12-album set until the bin behavior is stable.
 
+### 2026-08-30, 13:55 local — Copilot
+Completed Story 19B subtask 2 (Pull-forward + 3D flip + Return to bin) across all 6 verified albums in `recordstore/story-19b-bin-prototype/`:
+- **Real Front & Back Art Caching**: Resolved and downloaded complete, verified front + back artwork pairs from Cover Art Archive directly into `recordstore/data/covers/` for all 6 test albums (Talking Heads — *Remain in Light*, Björk — *Homogenic*, Portishead — *Dummy*, Kraftwerk — *The Man-Machine*, Radiohead — *Kid A*, Rosalía — *El Mal Querer*). Zero runtime API calls during browsing.
+- **Fixed disappearing artwork bug**: Corrected 3D preserve-3d / backface-visibility handling so front covers remain visible upon pull-forward without opacity collapse.
+- **Full 3-Step Interaction**:
+  1. *Click 1*: Pulls the sleeve forward and up out of the stack (`translateY`, elevated `translateZ`, `scale: +0.15`, foreground `z-index`).
+  2. *Click 2*: Executes a real 3D `rotateY(180deg)` flip on the pulled record to display the back cover art.
+  3. *Click 3* (or clicking outside/background): Smoothly returns the sleeve to its original slot and angle in the bin stack.
+- Interactive prototype verified working on local server and committed to git.
+
+
