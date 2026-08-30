@@ -7,6 +7,35 @@
   --shadow: rgba(48, 30, 15, 0.28);
   --bin-wood: #82613d;
   --bin-wood-dark: #583f25;
+
+  /* Focal inspection mode scale & perspective tuning */
+  --pulled-scale: 3.1;
+  --pulled-z: 360px;
+  --pulled-lift: -24px;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --pulled-scale: 2.75;
+    --pulled-z: 320px;
+    --pulled-lift: -20px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --pulled-scale: 2.35;
+    --pulled-z: 280px;
+    --pulled-lift: -16px;
+  }
+}
+
+@media (max-width: 440px) {
+  :root {
+    --pulled-scale: 2.05;
+    --pulled-z: 240px;
+    --pulled-lift: -12px;
+  }
 }
 
 * {
@@ -218,12 +247,12 @@ h1 {
     0 48px 80px rgba(18, 12, 8, 0.52),
     0 18px 32px rgba(0, 0, 0, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.22);
-  /* Centers and expands the sleeve to ~520px–560px on desktop */
-  transform: translate3d(-50%, calc(-50% - 24px), 360px) rotate(0deg) scale(3.1) rotateY(0deg);
+  /* Dynamically centers and expands the sleeve to fill ~80-88% of available panel width */
+  transform: translate3d(-50%, calc(-50% + var(--pulled-lift)), var(--pulled-z)) rotate(0deg) scale(var(--pulled-scale)) rotateY(0deg);
 }
 
 .record-sleeve.is-pulled.is-flipped {
-  transform: translate3d(-50%, calc(-50% - 24px), 360px) rotate(0deg) scale(3.1) rotateY(180deg);
+  transform: translate3d(-50%, calc(-50% + var(--pulled-lift)), var(--pulled-z)) rotate(0deg) scale(var(--pulled-scale)) rotateY(180deg);
 }
 
 .record-label {
@@ -272,14 +301,6 @@ h1 {
   color: rgba(255,255,255,0.82);
 }
 
-@media (max-width: 800px) {
-  .record-sleeve.is-pulled {
-    transform: translate3d(-50%, calc(-50% - 16px), 260px) rotate(0deg) scale(2.4) rotateY(0deg);
-  }
-  .record-sleeve.is-pulled.is-flipped {
-    transform: translate3d(-50%, calc(-50% - 16px), 260px) rotate(0deg) scale(2.4) rotateY(180deg);
-  }
-}
 
 @media (max-width: 900px) {
   .record-sleeve.is-pulled {
