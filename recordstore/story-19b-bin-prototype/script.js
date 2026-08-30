@@ -63,10 +63,10 @@ async function initBin() {
 
   const items = records.map((record, index) => ({
     ...record,
-    x: -160 + index * 64,
-    y: (index % 2 === 0 ? -18 : 16) + (index % 3) * 4,
+    x: -140 + index * 54,
+    y: (index % 2 === 0 ? -16 : 14) + (index % 3) * 4,
     rot: -12 + index * 4.4,
-    scale: 0.36 - index * 0.005,
+    scale: 1 - index * 0.015,
     z: records.length - index,
   }));
 
@@ -97,11 +97,19 @@ async function initBin() {
 
     const front = document.createElement('div');
     front.className = 'record-side record-side--front';
-    front.style.backgroundImage = `url("${record.front_hd || record.front}")`;
+    const frontImg = document.createElement('img');
+    frontImg.className = 'record-art-img';
+    frontImg.src = record.front_hd || record.front;
+    frontImg.alt = `${record.artist} - ${record.title} front cover`;
+    front.appendChild(frontImg);
 
     const back = document.createElement('div');
     back.className = 'record-side record-side--back';
-    back.style.backgroundImage = `url("${record.back_hd || record.back}")`;
+    const backImg = document.createElement('img');
+    backImg.className = 'record-art-img';
+    backImg.src = record.back_hd || record.back;
+    backImg.alt = `${record.artist} - ${record.title} back cover`;
+    back.appendChild(backImg);
 
     const label = document.createElement('div');
     label.className = 'record-label';

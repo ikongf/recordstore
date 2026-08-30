@@ -120,16 +120,16 @@ h1 {
   --x: 0px;
   --y: 0px;
   --rot: 0deg;
-  --scale: 0.36;
+  --scale: 1;
   --z: 1;
 
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(320px, 46vw, 560px);
+  width: clamp(148px, 15vw, 186px);
   aspect-ratio: 1;
   border: 1px solid rgba(40, 31, 25, 0.16);
-  border-radius: 6px;
+  border-radius: 4px;
   background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(0,0,0,0.04));
   box-shadow: 0 16px 20px rgba(36, 26, 18, 0.18), 0 4px 10px rgba(27, 21, 18, 0.12);
   transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 50%), 0) rotate(var(--rot)) scale(var(--scale));
@@ -149,13 +149,13 @@ h1 {
 
 .record-sleeve:hover:not(.is-pulled) {
   box-shadow: 0 22px 26px rgba(36, 26, 18, 0.22), 0 6px 14px rgba(27, 21, 18, 0.16);
-  transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 50% - 12px), 20px) rotate(var(--rot)) scale(calc(var(--scale) + 0.02));
+  transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 50% - 14px), 20px) rotate(var(--rot)) scale(calc(var(--scale) + 0.04));
 }
 
 /* Background sleeves dim when one record is pulled out large */
 .bin.has-active-sleeve .record-sleeve:not(.is-pulled) {
   opacity: 0.38;
-  filter: blur(1px) brightness(0.85);
+  filter: blur(0.8px) brightness(0.86);
   pointer-events: auto;
 }
 
@@ -164,30 +164,41 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 6px;
-  background: linear-gradient(90deg, rgba(0,0,0,0.14), transparent 12%, transparent 88%, rgba(0,0,0,0.08));
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.12), transparent 12%, transparent 88%, rgba(0,0,0,0.08));
   pointer-events: none;
+  z-index: 3;
 }
 
 .record-sleeve::after {
   content: "";
   position: absolute;
-  inset: 12px 10px 10px 12px;
-  border-radius: 4px;
+  inset: 8px;
+  border-radius: 3px;
   background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(0,0,0,0.04));
   pointer-events: none;
+  z-index: 3;
 }
 
 .record-side {
   position: absolute;
-  inset: 16px;
-  border-radius: 4px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  inset: 10px;
+  border-radius: 2px;
+  background: #2a221b;
+  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.16);
+}
+
+.record-art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
 }
@@ -206,35 +217,37 @@ h1 {
   box-shadow:
     0 48px 80px rgba(18, 12, 8, 0.52),
     0 18px 32px rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(255, 255, 255, 0.2);
-  /* Centers and expands the sleeve at full layout resolution (1.0 scale) */
-  transform: translate3d(-50%, calc(-50% - 32px), 340px) rotate(0deg) scale(1.0) rotateY(0deg);
+    0 0 0 1px rgba(255, 255, 255, 0.22);
+  /* Centers and expands the sleeve to ~520px–560px on desktop */
+  transform: translate3d(-50%, calc(-50% - 24px), 360px) rotate(0deg) scale(3.1) rotateY(0deg);
 }
 
 .record-sleeve.is-pulled.is-flipped {
-  transform: translate3d(-50%, calc(-50% - 32px), 340px) rotate(0deg) scale(1.0) rotateY(180deg);
+  transform: translate3d(-50%, calc(-50% - 24px), 360px) rotate(0deg) scale(3.1) rotateY(180deg);
 }
 
 .record-label {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  z-index: 2;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 4px;
-  background: rgba(16, 16, 16, 0.42);
-  backdrop-filter: blur(4px);
+  gap: 0.08rem;
+  padding: 0.32rem 0.42rem;
+  border-radius: 3px;
+  background: rgba(16, 16, 16, 0.45);
+  backdrop-filter: blur(2px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.record-sleeve:not(.is-pulled) .record-label {
-  transform: scale(0.9);
+/* In large focal inspection mode, label scales down so it doesn't block the artwork */
+.record-sleeve.is-pulled .record-label {
+  opacity: 0.88;
+  transform: scale(0.65);
   transform-origin: bottom center;
 }
 
@@ -246,17 +259,26 @@ h1 {
 }
 
 .record-label strong {
-  font-size: 0.85rem;
+  font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.95);
 }
 
 .record-label span {
-  font-size: 0.68rem;
+  font-size: 0.5rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.82);
+}
+
+@media (max-width: 800px) {
+  .record-sleeve.is-pulled {
+    transform: translate3d(-50%, calc(-50% - 16px), 260px) rotate(0deg) scale(2.4) rotateY(0deg);
+  }
+  .record-sleeve.is-pulled.is-flipped {
+    transform: translate3d(-50%, calc(-50% - 16px), 260px) rotate(0deg) scale(2.4) rotateY(180deg);
+  }
 }
 
 @media (max-width: 900px) {
