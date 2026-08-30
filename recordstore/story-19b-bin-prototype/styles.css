@@ -120,13 +120,13 @@ h1 {
   --x: 0px;
   --y: 0px;
   --rot: 0deg;
-  --scale: 0.32;
+  --scale: 0.36;
   --z: 1;
 
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(72vw, 520px);
+  width: clamp(320px, 46vw, 560px);
   aspect-ratio: 1;
   border: 1px solid rgba(40, 31, 25, 0.16);
   border-radius: 6px;
