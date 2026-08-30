@@ -49,6 +49,11 @@ Completed Story 19B subtask 2 (Pull-forward + 3D flip + Return to bin) across al
   - The crate and other sleeves softly dim and recess into the background (`opacity: 0.42; filter: blur(0.8px)`), emphasizing the tactile sensation of holding the record in hand.
   - Clicking the large sleeve executes a full-scale 3D `rotateY(180deg)` flip to inspect the high-resolution back cover artwork.
   - Clicking again, clicking the crate/background, or pressing `Esc` smoothly drops the record back into its original slot in the overlapping bin stack.
+- **Native Img Architecture & Responsive Panel Scaling**:
+  - Replaced CSS background image stretching with native `<img>` elements to eliminate rasterization graininess in GPU 3D transforms.
+  - Implemented responsive CSS clamp sizing and CSS custom property breakpoints (`--pulled-scale`, `--pulled-z`) so the focal record scales generously across both narrow panels (~85% width) and wide desktop displays while preserving natural sleeve overlap in the crate.
+  - Added cache-busting version tags to HTML imports to ensure immediate refresh without stale browser cache.
+
 
 
 
