@@ -42,6 +42,15 @@ Completed Story 19B subtask 2 (Pull-forward + 3D flip + Return to bin) across al
 - **Full 3-Step Interaction Verified**:
   Every sleeve in the bin pulls forward with front art, executes a real 3D `rotateY(180deg)` flip showing its authentic photographic back cover, and drops back smoothly into its bin slot.
 
+### 2026-08-30, 15:30 local — Copilot
+- **High-Resolution Artwork & Focal Inspection Experience**:
+  - Upgraded locally cached artwork for all 6 verified albums to ultra-high-resolution original scans (up to 3500×3500px), verifying and recording pixel dimensions in `album-registry.json` and `bins.json`.
+  - Implemented **Large Focal Inspection Mode**: when a record sleeve is pulled out of the crate, it smoothly scales up into a large physical 12" vinyl sleeve ($560\text{px}\times 560\text{px}$–$600\text{px}\times 600\text{px}$ on laptop screens), centered front-and-center in 3D perspective with deep ambient drop shadows and cardboard edge sheen.
+  - The crate and other sleeves softly dim and recess into the background (`opacity: 0.42; filter: blur(0.8px)`), emphasizing the tactile sensation of holding the record in hand.
+  - Clicking the large sleeve executes a full-scale 3D `rotateY(180deg)` flip to inspect the high-resolution back cover artwork.
+  - Clicking again, clicking the crate/background, or pressing `Esc` smoothly drops the record back into its original slot in the overlapping bin stack.
+
+
 
 
 

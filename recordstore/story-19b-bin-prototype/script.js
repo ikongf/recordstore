@@ -38,6 +38,13 @@ const fallbackVerifiedRecords = [
 ];
 
 const bin = document.getElementById('bin');
+const hintEl = document.getElementById('inspection-hint');
+
+function setHint(text) {
+  if (hintEl) {
+    hintEl.textContent = text;
+  }
+}
 
 async function initBin() {
   let records = fallbackVerifiedRecords;
@@ -66,6 +73,16 @@ async function initBin() {
   bin.innerHTML = '';
   let activeSleeve = null;
 
+  function returnActiveToBin() {
+    if (activeSleeve) {
+      activeSleeve.classList.remove('is-pulled', 'is-flipped');
+      activeSleeve.title = 'Click to pull sleeve forward';
+      activeSleeve = null;
+      bin.classList.remove('has-active-sleeve');
+      setHint('Click a sleeve to pull forward in full scale • Click again to flip 3D back cover');
+    }
+  }
+
   items.forEach((record) => {
     const sleeve = document.createElement('button');
     sleeve.type = 'button';
@@ -80,11 +97,11 @@ async function initBin() {
 
     const front = document.createElement('div');
     front.className = 'record-side record-side--front';
-    front.style.backgroundImage = `url("${record.front}")`;
+    front.style.backgroundImage = `url("${record.front_hd || record.front}")`;
 
     const back = document.createElement('div');
     back.className = 'record-side record-side--back';
-    back.style.backgroundImage = `url("${record.back}")`;
+    back.style.backgroundImage = `url("${record.back_hd || record.back}")`;
 
     const label = document.createElement('div');
     label.className = 'record-label';
@@ -104,10 +121,9 @@ async function initBin() {
         if (!sleeve.classList.contains('is-flipped')) {
           sleeve.classList.add('is-flipped');
           sleeve.title = 'Click to return sleeve to the bin';
+          setHint(`Viewing back cover of "${record.title}" • Click again or click crate to return to bin`);
         } else {
-          sleeve.classList.remove('is-pulled', 'is-flipped');
-          activeSleeve = null;
-          sleeve.title = 'Click to pull sleeve forward';
+          returnActiveToBin();
         }
       } else {
         if (activeSleeve) {
@@ -116,21 +132,28 @@ async function initBin() {
         }
         sleeve.classList.add('is-pulled');
         activeSleeve = sleeve;
+        bin.classList.add('has-active-sleeve');
         sleeve.title = 'Click to flip and inspect back cover';
+        setHint(`Inspecting "${record.artist} — ${record.title}" • Click record to flip to back cover • Esc to return`);
       }
     });
 
     bin.appendChild(sleeve);
   });
 
-  document.addEventListener('click', () => {
-    if (activeSleeve) {
-      activeSleeve.classList.remove('is-pulled', 'is-flipped');
-      activeSleeve.title = 'Click to pull sleeve forward';
-      activeSleeve = null;
+  document.addEventListener('click', (e) => {
+    if (activeSleeve && !activeSleeve.contains(e.target)) {
+      returnActiveToBin();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      returnActiveToBin();
     }
   });
 }
 
 initBin();
+
 

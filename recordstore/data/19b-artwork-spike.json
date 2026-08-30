@@ -1,0 +1,264 @@
+{
+  "albums": [
+    {
+      "title": "Remain in Light",
+      "artist": "Talking Heads",
+      "front_artwork_local": "../data/covers/talking-heads-remain-in-light-front.jpg",
+      "back_artwork_local": "../data/covers/talking-heads-remain-in-light-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "Local Cache",
+        "status": "cached"
+      }
+    },
+    {
+      "title": "Homogenic",
+      "artist": "Björk",
+      "front_artwork_local": "../data/covers/bjork-homogenic-front.jpg",
+      "back_artwork_local": "../data/covers/bjork-homogenic-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "Local Cache",
+        "status": "cached"
+      }
+    },
+    {
+      "title": "Dummy",
+      "artist": "Portishead",
+      "front_artwork_local": "../data/covers/portishead-dummy-front.jpg",
+      "back_artwork_local": "../data/covers/portishead-dummy-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "Local Cache",
+        "status": "cached"
+      }
+    },
+    {
+      "title": "The Man-Machine",
+      "artist": "Kraftwerk",
+      "front_artwork_local": "../data/covers/kraftwerk-the-man-machine-front.jpg",
+      "back_artwork_local": "../data/covers/kraftwerk-the-man-machine-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "Local Cache",
+        "status": "cached"
+      }
+    },
+    {
+      "title": "Kid A",
+      "artist": "Radiohead",
+      "front_artwork_local": "../data/covers/radiohead-kid-a-front.jpg",
+      "back_artwork_local": "../data/covers/radiohead-kid-a-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "Local Cache",
+        "status": "cached"
+      }
+    },
+    {
+      "title": "El Mal Querer",
+      "artist": "Rosalía",
+      "front_artwork_local": "../data/covers/rosalia-el-mal-querer-front.jpg",
+      "back_artwork_local": "../data/covers/rosalia-el-mal-querer-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "Local Cache",
+        "status": "cached"
+      }
+    },
+    {
+      "title": "3 Feet High and Rising",
+      "artist": "De La Soul",
+      "release_year": "2001",
+      "musicbrainz_release_id": "6822e1e6-b26d-418c-a74a-298ff566135e",
+      "front_artwork_url": "https://coverartarchive.org/release/6822e1e6-b26d-418c-a74a-298ff566135e/4004258079.jpg",
+      "back_artwork_url": "https://coverartarchive.org/release/6822e1e6-b26d-418c-a74a-298ff566135e/4004269889.jpg",
+      "front_artwork_local": "../data/covers/de-la-soul-3-feet-high-and-rising-front.jpg",
+      "back_artwork_local": null,
+      "has_front_art": true,
+      "has_back_art": false,
+      "is_bin_eligible": false,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/6822e1e6-b26d-418c-a74a-298ff566135e",
+        "cover_art_archive_url": "https://coverartarchive.org/release/6822e1e6-b26d-418c-a74a-298ff566135e/",
+        "release_date": "2001-10-23"
+      }
+    },
+    {
+      "title": "Mezzanine",
+      "artist": "Massive Attack",
+      "release_year": "1998",
+      "musicbrainz_release_id": "0d33ef7a-1f5d-4365-b807-b412271b99c3",
+      "front_artwork_url": "https://coverartarchive.org/release/0d33ef7a-1f5d-4365-b807-b412271b99c3/45569529919.png",
+      "back_artwork_url": "https://coverartarchive.org/release/0d33ef7a-1f5d-4365-b807-b412271b99c3/16778911548.jpg",
+      "front_artwork_local": "../data/covers/massive-attack-mezzanine-front.png",
+      "back_artwork_local": "../data/covers/massive-attack-mezzanine-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/0d33ef7a-1f5d-4365-b807-b412271b99c3",
+        "cover_art_archive_url": "https://coverartarchive.org/release/0d33ef7a-1f5d-4365-b807-b412271b99c3/",
+        "release_date": "1998-05-12"
+      }
+    },
+    {
+      "title": "Sound of Silver",
+      "artist": "LCD Soundsystem",
+      "release_year": null,
+      "musicbrainz_release_id": null,
+      "front_artwork_url": null,
+      "back_artwork_url": null,
+      "front_artwork_local": "../data/covers/lcd-soundsystem-sound-of-silver-front.jpg",
+      "back_artwork_local": null,
+      "has_front_art": true,
+      "has_back_art": false,
+      "is_bin_eligible": false,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "query_error",
+        "musicbrainz_url": null,
+        "cover_art_archive_url": null,
+        "release_date": null,
+        "error": "The read operation timed out"
+      }
+    },
+    {
+      "title": "Sometimes I Might Be Introvert",
+      "artist": "Little Simz",
+      "release_year": "2021",
+      "musicbrainz_release_id": "e36fa449-19f3-46cf-9c24-01a262a6194c",
+      "front_artwork_url": "http://coverartarchive.org/release/e36fa449-19f3-46cf-9c24-01a262a6194c/30926833215.jpg",
+      "back_artwork_url": "http://coverartarchive.org/release/e36fa449-19f3-46cf-9c24-01a262a6194c/30926833988.jpg",
+      "front_artwork_local": "../data/covers/little-simz-sometimes-i-might-be-introvert-front.jpg",
+      "back_artwork_local": "../data/covers/little-simz-sometimes-i-might-be-introvert-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/e36fa449-19f3-46cf-9c24-01a262a6194c",
+        "cover_art_archive_url": "https://coverartarchive.org/release/e36fa449-19f3-46cf-9c24-01a262a6194c/",
+        "release_date": "2021-09-03"
+      }
+    },
+    {
+      "title": "The Low End Theory",
+      "artist": "A Tribe Called Quest",
+      "release_year": "1996",
+      "musicbrainz_release_id": "79e54943-5a93-4fdc-a7f7-27d33f1a1b28",
+      "front_artwork_url": "http://coverartarchive.org/release/79e54943-5a93-4fdc-a7f7-27d33f1a1b28/8960514555.jpg",
+      "back_artwork_url": "http://coverartarchive.org/release/79e54943-5a93-4fdc-a7f7-27d33f1a1b28/8960523114.jpg",
+      "front_artwork_local": "../data/covers/a-tribe-called-quest-the-low-end-theory-front.jpg",
+      "back_artwork_local": "../data/covers/a-tribe-called-quest-the-low-end-theory-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/79e54943-5a93-4fdc-a7f7-27d33f1a1b28",
+        "cover_art_archive_url": "https://coverartarchive.org/release/79e54943-5a93-4fdc-a7f7-27d33f1a1b28/",
+        "release_date": "1996"
+      }
+    },
+    {
+      "title": "Untrue",
+      "artist": "Burial",
+      "release_year": null,
+      "musicbrainz_release_id": null,
+      "front_artwork_url": null,
+      "back_artwork_url": null,
+      "front_artwork_local": "../data/covers/burial-untrue-front.jpg",
+      "back_artwork_local": null,
+      "has_front_art": true,
+      "has_back_art": false,
+      "is_bin_eligible": false,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "query_error",
+        "musicbrainz_url": null,
+        "cover_art_archive_url": null,
+        "release_date": null,
+        "error": "HTTP Error 503: Service Temporarily Unavailable"
+      }
+    },
+    {
+      "title": "Donuts",
+      "artist": "J Dilla",
+      "release_year": "2016",
+      "musicbrainz_release_id": "04bd9b9f-d430-4c91-9101-9e91cdc511b3",
+      "front_artwork_url": "http://coverartarchive.org/release/04bd9b9f-d430-4c91-9101-9e91cdc511b3/35076784503.jpg",
+      "back_artwork_url": "http://coverartarchive.org/release/04bd9b9f-d430-4c91-9101-9e91cdc511b3/35093390038.jpg",
+      "front_artwork_local": "../data/covers/j-dilla-donuts-front.jpg",
+      "back_artwork_local": "../data/covers/j-dilla-donuts-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/04bd9b9f-d430-4c91-9101-9e91cdc511b3",
+        "cover_art_archive_url": "https://coverartarchive.org/release/04bd9b9f-d430-4c91-9101-9e91cdc511b3/",
+        "release_date": "2016"
+      }
+    },
+    {
+      "title": "Zombie",
+      "artist": "Fela Kuti",
+      "release_year": "1998",
+      "musicbrainz_release_id": "87916e25-0f71-4751-820b-77daa7a7ba4d",
+      "front_artwork_url": "http://coverartarchive.org/release/87916e25-0f71-4751-820b-77daa7a7ba4d/37630878910.jpg",
+      "back_artwork_url": null,
+      "front_artwork_local": "../data/covers/fela-kuti-zombie-front.jpg",
+      "back_artwork_local": null,
+      "has_front_art": true,
+      "has_back_art": false,
+      "is_bin_eligible": false,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/87916e25-0f71-4751-820b-77daa7a7ba4d",
+        "cover_art_archive_url": "https://coverartarchive.org/release/87916e25-0f71-4751-820b-77daa7a7ba4d/",
+        "release_date": "1998-09-23"
+      }
+    },
+    {
+      "title": "Kala",
+      "artist": "M.I.A.",
+      "release_year": "2007",
+      "musicbrainz_release_id": "60c1e000-91a8-4749-bd21-bebcbcbea847",
+      "front_artwork_url": "http://coverartarchive.org/release/60c1e000-91a8-4749-bd21-bebcbcbea847/2124187920.jpg",
+      "back_artwork_url": "http://coverartarchive.org/release/60c1e000-91a8-4749-bd21-bebcbcbea847/2088715933.jpg",
+      "front_artwork_local": "../data/covers/m-i-a-kala-front.jpg",
+      "back_artwork_local": "../data/covers/m-i-a-kala-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "source_metadata": {
+        "provider": "MusicBrainz + Cover Art Archive",
+        "status": "matched",
+        "musicbrainz_url": "https://musicbrainz.org/release/60c1e000-91a8-4749-bd21-bebcbcbea847",
+        "cover_art_archive_url": "https://coverartarchive.org/release/60c1e000-91a8-4749-bd21-bebcbcbea847/",
+        "release_date": "2007-08-21"
+      }
+    }
+  ]
+}

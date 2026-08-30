@@ -10,7 +10,19 @@
       "has_front_art": true,
       "has_back_art": true,
       "is_bin_eligible": true,
-      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
+      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive",
+      "front_artwork_hd": "../data/covers/talking-heads-remain-in-light-front.jpg",
+      "back_artwork_hd": "../data/covers/talking-heads-remain-in-light-back.jpg",
+      "front_resolution": {
+        "width": 2831,
+        "height": 2836,
+        "file_size_kb": 3807
+      },
+      "back_resolution": {
+        "width": 3548,
+        "height": 2801,
+        "file_size_kb": 2297
+      }
     },
     {
       "id": "bjork-homogenic",
@@ -22,7 +34,19 @@
       "has_front_art": true,
       "has_back_art": true,
       "is_bin_eligible": true,
-      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
+      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive",
+      "front_artwork_hd": "../data/covers/bjork-homogenic-front.jpg",
+      "back_artwork_hd": "../data/covers/bjork-homogenic-back.jpg",
+      "front_resolution": {
+        "width": 1404,
+        "height": 1404,
+        "file_size_kb": 423
+      },
+      "back_resolution": {
+        "width": 3536,
+        "height": 2793,
+        "file_size_kb": 2295
+      }
     },
     {
       "id": "portishead-dummy",
@@ -34,7 +58,19 @@
       "has_front_art": true,
       "has_back_art": true,
       "is_bin_eligible": true,
-      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
+      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive",
+      "front_artwork_hd": "../data/covers/portishead-dummy-front.jpg",
+      "back_artwork_hd": "../data/covers/portishead-dummy-back.jpg",
+      "front_resolution": {
+        "width": 1445,
+        "height": 1465,
+        "file_size_kb": 310
+      },
+      "back_resolution": {
+        "width": 1208,
+        "height": 931,
+        "file_size_kb": 465
+      }
     },
     {
       "id": "kraftwerk-the-man-machine",
@@ -46,7 +82,19 @@
       "has_front_art": true,
       "has_back_art": true,
       "is_bin_eligible": true,
-      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
+      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive",
+      "front_artwork_hd": "../data/covers/kraftwerk-the-man-machine-front.jpg",
+      "back_artwork_hd": "../data/covers/kraftwerk-the-man-machine-back.jpg",
+      "front_resolution": {
+        "width": 1500,
+        "height": 1500,
+        "file_size_kb": 210
+      },
+      "back_resolution": {
+        "width": 1209,
+        "height": 1223,
+        "file_size_kb": 581
+      }
     },
     {
       "id": "radiohead-kid-a",
@@ -58,7 +106,19 @@
       "has_front_art": true,
       "has_back_art": true,
       "is_bin_eligible": true,
-      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
+      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive",
+      "front_artwork_hd": "../data/covers/radiohead-kid-a-front.jpg",
+      "back_artwork_hd": "../data/covers/radiohead-kid-a-back.jpg",
+      "front_resolution": {
+        "width": 2789,
+        "height": 2789,
+        "file_size_kb": 23295
+      },
+      "back_resolution": {
+        "width": 3528,
+        "height": 2759,
+        "file_size_kb": 20132
+      }
     },
     {
       "id": "rosalia-el-mal-querer",
@@ -70,7 +130,19 @@
       "has_front_art": true,
       "has_back_art": true,
       "is_bin_eligible": true,
-      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
+      "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive",
+      "front_artwork_hd": "../data/covers/rosalia-el-mal-querer-front.jpg",
+      "back_artwork_hd": "../data/covers/rosalia-el-mal-querer-back.jpg",
+      "front_resolution": {
+        "width": 1500,
+        "height": 1500,
+        "file_size_kb": 2030
+      },
+      "back_resolution": {
+        "width": 500,
+        "height": 448,
+        "file_size_kb": 40
+      }
     },
     {
       "id": "de-la-soul-3-feet-high-and-rising",
@@ -82,7 +154,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA"
+      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA",
+      "front_artwork_hd": "../data/covers/de-la-soul-3-feet-high-and-rising-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 1200,
+        "height": 1200,
+        "file_size_kb": 403
+      },
+      "back_resolution": null
     },
     {
       "id": "massive-attack-mezzanine",
@@ -94,7 +174,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA"
+      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA",
+      "front_artwork_hd": "../data/covers/massive-attack-mezzanine-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 1200,
+        "height": 1200,
+        "file_size_kb": 273
+      },
+      "back_resolution": null
     },
     {
       "id": "lcd-soundsystem-sound-of-silver",
@@ -106,7 +194,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA"
+      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA",
+      "front_artwork_hd": "../data/covers/lcd-soundsystem-sound-of-silver-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 1200,
+        "height": 1200,
+        "file_size_kb": 197
+      },
+      "back_resolution": null
     },
     {
       "id": "little-simz-sometimes-i-might-be-introvert",
@@ -118,7 +214,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA"
+      "notes": "Front cached locally. Back cover scan not yet found on Cover Art Archive / CAA",
+      "front_artwork_hd": "../data/covers/little-simz-sometimes-i-might-be-introvert-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 300,
+        "height": 300,
+        "file_size_kb": 77
+      },
+      "back_resolution": null
     },
     {
       "id": "a-tribe-called-quest-the-low-end-theory",
@@ -130,7 +234,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan pending"
+      "notes": "Front cached locally. Back cover scan pending",
+      "front_artwork_hd": "../data/covers/a-tribe-called-quest-the-low-end-theory-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 220,
+        "height": 220,
+        "file_size_kb": 14
+      },
+      "back_resolution": null
     },
     {
       "id": "burial-untrue",
@@ -142,7 +254,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan pending"
+      "notes": "Front cached locally. Back cover scan pending",
+      "front_artwork_hd": "../data/covers/burial-untrue-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 1080,
+        "height": 961,
+        "file_size_kb": 143
+      },
+      "back_resolution": null
     },
     {
       "id": "j-dilla-donuts",
@@ -154,7 +274,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan pending"
+      "notes": "Front cached locally. Back cover scan pending",
+      "front_artwork_hd": "../data/covers/j-dilla-donuts-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 570,
+        "height": 514,
+        "file_size_kb": 125
+      },
+      "back_resolution": null
     },
     {
       "id": "fela-kuti-zombie",
@@ -166,7 +294,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan pending"
+      "notes": "Front cached locally. Back cover scan pending",
+      "front_artwork_hd": "../data/covers/fela-kuti-zombie-front.png",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 3000,
+        "height": 3000,
+        "file_size_kb": 9470
+      },
+      "back_resolution": null
     },
     {
       "id": "m-i-a-kala",
@@ -178,7 +314,15 @@
       "has_front_art": true,
       "has_back_art": false,
       "is_bin_eligible": false,
-      "notes": "Front cached locally. Back cover scan pending"
+      "notes": "Front cached locally. Back cover scan pending",
+      "front_artwork_hd": "../data/covers/m-i-a-kala-front.jpg",
+      "back_artwork_hd": null,
+      "front_resolution": {
+        "width": 500,
+        "height": 500,
+        "file_size_kb": 106
+      },
+      "back_resolution": null
     }
   ]
 }
