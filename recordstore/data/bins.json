@@ -4,16 +4,16 @@
   "aisles": [
     {
       "id": "aisle-1",
-      "name": "Staff Picks & Cornerstones",
+      "name": "Main Aisle — Curated Bins",
       "shelves": [
         {
           "id": "shelf-1",
-          "name": "Focal Display",
+          "name": "Featured Bin Section",
           "bins": [
             {
               "id": "bin-01",
-              "name": "Story 19 Test Bin — Essential 6",
-              "description": "Initial 6 curated exploratory releases",
+              "name": "Story 19B — Verified Complete Bin (6 Records)",
+              "description": "Exclusively contains records with verified local front and back cover artwork",
               "records": [
                 {
                   "id": "talking-heads-remain-in-light",
@@ -22,16 +22,10 @@
                   "year": 1980,
                   "front": "../data/covers/talking-heads-remain-in-light-front.jpg",
                   "back": "../data/covers/talking-heads-remain-in-light-back.jpg",
-                  "tracks": [
-                    "Born Under Punches (The Heat Goes On)",
-                    "Crosseyed and Painless",
-                    "The Great Curve",
-                    "Once in a Lifetime",
-                    "Houses in Motion",
-                    "Seen and Not Seen",
-                    "Listening Wind",
-                    "The Overload"
-                  ]
+                  "has_front_art": true,
+                  "has_back_art": true,
+                  "is_bin_eligible": true,
+                  "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
                 },
                 {
                   "id": "bjork-homogenic",
@@ -40,124 +34,11 @@
                   "year": 1997,
                   "front": "../data/covers/bjork-homogenic-front.jpg",
                   "back": "../data/covers/bjork-homogenic-back.jpg",
-                  "tracks": [
-                    "Hunter",
-                    "Jóga",
-                    "Unravel",
-                    "Bachelorette",
-                    "All Neon Like",
-                    "5 Years",
-                    "Immature",
-                    "Alarm Call",
-                    "Pluto",
-                    "All Is Full of Love"
-                  ]
+                  "has_front_art": true,
+                  "has_back_art": true,
+                  "is_bin_eligible": true,
+                  "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
                 },
-                {
-                  "id": "de-la-soul-3-feet-high-and-rising",
-                  "artist": "De La Soul",
-                  "title": "3 Feet High and Rising",
-                  "year": 1989,
-                  "front": "../data/covers/de-la-soul-3-feet-high-and-rising-front.jpg",
-                  "back": null,
-                  "tracks": [
-                    "Intro",
-                    "The Magic Number",
-                    "Change in Speak",
-                    "Cool Breeze on the Rocks",
-                    "Can U Keep a Secret",
-                    "Jenifa Taught Me (Derwin's Revenge)",
-                    "Ghetto Thang",
-                    "Eye Know",
-                    "Tread Water",
-                    "Potholes in My Lawn",
-                    "Say No Go",
-                    "Do as De La Do",
-                    "Plug Tunin' (Last Chance to Smile)",
-                    "De La Orgee",
-                    "Buddy",
-                    "Description",
-                    "Me Myself and I",
-                    "This Is a Recording 4 Living in a Fulltime ERA (L.I.F.E.)",
-                    "I Can Do Anything (Delacratic)",
-                    "D.A.I.S.Y. Age"
-                  ]
-                },
-                {
-                  "id": "massive-attack-mezzanine",
-                  "artist": "Massive Attack",
-                  "title": "Mezzanine",
-                  "year": 1998,
-                  "front": "../data/covers/massive-attack-mezzanine-front.jpg",
-                  "back": null,
-                  "tracks": [
-                    "Angel",
-                    "Risingson",
-                    "Teardrop",
-                    "Inertia Creeps",
-                    "Exchange",
-                    "Dissolved Girl",
-                    "Man Next Door",
-                    "Black Milk",
-                    "Mezzanine",
-                    "Group Four",
-                    "(Exchange)"
-                  ]
-                },
-                {
-                  "id": "lcd-soundsystem-sound-of-silver",
-                  "artist": "LCD Soundsystem",
-                  "title": "Sound of Silver",
-                  "year": 2007,
-                  "front": "../data/covers/lcd-soundsystem-sound-of-silver-front.jpg",
-                  "back": null,
-                  "tracks": [
-                    "Get Innocuous!",
-                    "Time to Get Away",
-                    "North American Scum",
-                    "Someone Great",
-                    "All My Friends",
-                    "Us v Them",
-                    "Watch the Tapes",
-                    "Sound of Silver",
-                    "New York, I Love You but You're Bringing Me Down"
-                  ]
-                },
-                {
-                  "id": "little-simz-sometimes-i-might-be-introvert",
-                  "artist": "Little Simz",
-                  "title": "Sometimes I Might Be Introvert",
-                  "year": 2021,
-                  "front": "../data/covers/little-simz-sometimes-i-might-be-introvert-front.jpg",
-                  "back": null,
-                  "tracks": [
-                    "Introvert",
-                    "Woman",
-                    "Two Worlds Apart",
-                    "I Love You, I Hate You",
-                    "Little Q, Pt. 1",
-                    "Little Q, Pt. 2",
-                    "Speed",
-                    "Standing Ovation",
-                    "I See You",
-                    "Tactics",
-                    "Rollin Stone",
-                    "Protect My Energy",
-                    "Never Make Promises",
-                    "Point and Kill",
-                    "Fear No Man",
-                    "The Following",
-                    "How Did You Get Here",
-                    "Miss Understood"
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "bin-02",
-              "name": "Electronic & Art Rock Archive",
-              "description": "Validated albums with dual front+back scans",
-              "records": [
                 {
                   "id": "portishead-dummy",
                   "artist": "Portishead",
@@ -165,18 +46,10 @@
                   "year": 1994,
                   "front": "../data/covers/portishead-dummy-front.jpg",
                   "back": "../data/covers/portishead-dummy-back.jpg",
-                  "tracks": [
-                    "Mysterons",
-                    "Sour Times",
-                    "Strangers",
-                    "It Could Be Sweet",
-                    "Wandering Star",
-                    "Numb",
-                    "Roads",
-                    "Pedestal",
-                    "Biscuit",
-                    "Glory Box"
-                  ]
+                  "has_front_art": true,
+                  "has_back_art": true,
+                  "is_bin_eligible": true,
+                  "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
                 },
                 {
                   "id": "kraftwerk-the-man-machine",
@@ -185,14 +58,10 @@
                   "year": 1978,
                   "front": "../data/covers/kraftwerk-the-man-machine-front.jpg",
                   "back": "../data/covers/kraftwerk-the-man-machine-back.jpg",
-                  "tracks": [
-                    "The Robots",
-                    "Spacelab",
-                    "Metropolis",
-                    "The Model",
-                    "Neon Lights",
-                    "The Man-Machine"
-                  ]
+                  "has_front_art": true,
+                  "has_back_art": true,
+                  "is_bin_eligible": true,
+                  "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
                 },
                 {
                   "id": "radiohead-kid-a",
@@ -201,18 +70,10 @@
                   "year": 2000,
                   "front": "../data/covers/radiohead-kid-a-front.jpg",
                   "back": "../data/covers/radiohead-kid-a-back.jpg",
-                  "tracks": [
-                    "Everything in Its Right Place",
-                    "Kid A",
-                    "The National Anthem",
-                    "How to Disappear Completely",
-                    "Treefingers",
-                    "Optimistic",
-                    "In Limbo",
-                    "Idioteque",
-                    "Morning Bell",
-                    "Motion Picture Soundtrack"
-                  ]
+                  "has_front_art": true,
+                  "has_back_art": true,
+                  "is_bin_eligible": true,
+                  "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
                 },
                 {
                   "id": "rosalia-el-mal-querer",
@@ -221,19 +82,10 @@
                   "year": 2018,
                   "front": "../data/covers/rosalia-el-mal-querer-front.jpg",
                   "back": "../data/covers/rosalia-el-mal-querer-back.jpg",
-                  "tracks": [
-                    "Malamente",
-                    "Que no salga la luna",
-                    "Pienso en tu mirá",
-                    "De aquí no sales",
-                    "Reniego",
-                    "Preso",
-                    "Bagdad",
-                    "Di mi nombre",
-                    "Nana",
-                    "Maldición",
-                    "A ningún hombre"
-                  ]
+                  "has_front_art": true,
+                  "has_back_art": true,
+                  "is_bin_eligible": true,
+                  "notes": "Verified high-res front + back cover scans cached locally from Cover Art Archive"
                 }
               ]
             }

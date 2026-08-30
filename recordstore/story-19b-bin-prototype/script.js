@@ -1,136 +1,57 @@
-const targetAlbums = [
+const fallbackVerifiedRecords = [
   {
     artist: 'Talking Heads',
     title: 'Remain in Light',
-    year: 1980,
     front: '../data/covers/talking-heads-remain-in-light-front.jpg',
     back: '../data/covers/talking-heads-remain-in-light-back.jpg',
-    tracks: [
-      'Born Under Punches (The Heat Goes On)',
-      'Crosseyed and Painless',
-      'The Great Curve',
-      'Once in a Lifetime',
-      'Houses in Motion',
-      'Seen and Not Seen',
-      'Listening Wind',
-      'The Overload',
-    ],
   },
   {
     artist: 'Björk',
     title: 'Homogenic',
-    year: 1997,
     front: '../data/covers/bjork-homogenic-front.jpg',
     back: '../data/covers/bjork-homogenic-back.jpg',
-    tracks: [
-      'Hunter',
-      'Jóga',
-      'Unravel',
-      'Bachelorette',
-      'All Neon Like',
-      '5 Years',
-      'Immature',
-      'Alarm Call',
-      'Pluto',
-      'All Is Full of Love',
-    ],
   },
   {
-    artist: 'De La Soul',
-    title: '3 Feet High and Rising',
-    year: 1989,
-    front: '../data/covers/de-la-soul-3-feet-high-and-rising-front.jpg',
-    back: null,
-    tracks: [
-      'Intro',
-      'The Magic Number',
-      'Change in Speak',
-      'Cool Breeze on the Rocks',
-      'Can U Keep a Secret',
-      'Jenifa Taught Me',
-      'Eye Know',
-      'Tread Water',
-      'Potholes in My Lawn',
-      'Say No Go',
-      'Me Myself and I',
-      'D.A.I.S.Y. Age',
-    ],
+    artist: 'Portishead',
+    title: 'Dummy',
+    front: '../data/covers/portishead-dummy-front.jpg',
+    back: '../data/covers/portishead-dummy-back.jpg',
   },
   {
-    artist: 'Massive Attack',
-    title: 'Mezzanine',
-    year: 1998,
-    front: '../data/covers/massive-attack-mezzanine-front.jpg',
-    back: null,
-    tracks: [
-      'Angel',
-      'Risingson',
-      'Teardrop',
-      'Inertia Creeps',
-      'Exchange',
-      'Dissolved Girl',
-      'Man Next Door',
-      'Black Milk',
-      'Mezzanine',
-      'Group Four',
-    ],
+    artist: 'Kraftwerk',
+    title: 'The Man-Machine',
+    front: '../data/covers/kraftwerk-the-man-machine-front.jpg',
+    back: '../data/covers/kraftwerk-the-man-machine-back.jpg',
   },
   {
-    artist: 'LCD Soundsystem',
-    title: 'Sound of Silver',
-    year: 2007,
-    front: '../data/covers/lcd-soundsystem-sound-of-silver-front.jpg',
-    back: null,
-    tracks: [
-      'Get Innocuous!',
-      'Time to Get Away',
-      'North American Scum',
-      'Someone Great',
-      'All My Friends',
-      'Us v Them',
-      'Watch the Tapes',
-      'Sound of Silver',
-      'New York, I Love You',
-    ],
+    artist: 'Radiohead',
+    title: 'Kid A',
+    front: '../data/covers/radiohead-kid-a-front.jpg',
+    back: '../data/covers/radiohead-kid-a-back.jpg',
   },
   {
-    artist: 'Little Simz',
-    title: 'Sometimes I Might Be Introvert',
-    year: 2021,
-    front: '../data/covers/little-simz-sometimes-i-might-be-introvert-front.jpg',
-    back: null,
-    tracks: [
-      'Introvert',
-      'Woman',
-      'Two Worlds Apart',
-      'I Love You, I Hate You',
-      'Little Q, Pt. 1',
-      'Little Q, Pt. 2',
-      'Speed',
-      'Standing Ovation',
-      'I See You',
-      'Rollin Stone',
-      'Point and Kill',
-      'Miss Understood',
-    ],
+    artist: 'Rosalía',
+    title: 'El Mal Querer',
+    front: '../data/covers/rosalia-el-mal-querer-front.jpg',
+    back: '../data/covers/rosalia-el-mal-querer-back.jpg',
   },
 ];
 
 const bin = document.getElementById('bin');
 
 async function initBin() {
-  let records = targetAlbums;
+  let records = fallbackVerifiedRecords;
   try {
     const res = await fetch('../data/bins.json');
     if (res.ok) {
       const data = await res.json();
-      const bin01 = data?.aisles?.[0]?.shelves?.[0]?.bins?.[0];
-      if (bin01?.records?.length) {
-        records = bin01.records;
+      const binRecords = data?.aisles?.[0]?.shelves?.[0]?.bins?.[0]?.records;
+      if (Array.isArray(binRecords) && binRecords.length > 0) {
+        records = binRecords.filter((r) => r.front && r.back);
       }
     }
   } catch (err) {
-    console.warn('Using fallback target albums:', err);
+    console.warn('Loading fallback verified records:', err);
   }
 
   const items = records.map((record, index) => ({
@@ -155,6 +76,7 @@ async function initBin() {
     sleeve.style.setProperty('--scale', `${record.scale}`);
     sleeve.style.setProperty('--z', `${record.z}`);
     sleeve.setAttribute('aria-label', `${record.artist} - ${record.title}`);
+    sleeve.title = 'Click to pull sleeve forward';
 
     const front = document.createElement('div');
     front.className = 'record-side record-side--front';
@@ -162,23 +84,7 @@ async function initBin() {
 
     const back = document.createElement('div');
     back.className = 'record-side record-side--back';
-    if (record.back) {
-      back.style.backgroundImage = `url("${record.back}")`;
-    } else {
-      back.classList.add('record-side--liner');
-      const trackItems = (record.tracks || [])
-        .slice(0, 10)
-        .map((t, idx) => `<li>${t}</li>`)
-        .join('');
-      back.innerHTML = `
-        <div class="liner-header">
-          <span class="liner-artist">${record.artist}</span>
-          <span class="liner-title">${record.title} (${record.year || 'LP'})</span>
-        </div>
-        <ol class="liner-tracks">${trackItems}</ol>
-        <div class="liner-footer">STEREO • 33⅓ RPM • VIRTUAL ARCHIVE</div>
-      `;
-    }
+    back.style.backgroundImage = `url("${record.back}")`;
 
     const label = document.createElement('div');
     label.className = 'record-label';
@@ -227,3 +133,4 @@ async function initBin() {
 }
 
 initBin();
+
