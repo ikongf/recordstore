@@ -1,0 +1,190 @@
+:root {
+  --bg-warm: #efe7d8;
+  --bg-deep: #d7c4a2;
+  --paper: #f5efe6;
+  --ink: #1d1a19;
+  --muted: rgba(29, 26, 25, 0.72);
+  --shadow: rgba(22, 17, 14, 0.32);
+  --highlight: rgba(255, 255, 255, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.4), transparent 30%),
+    linear-gradient(180deg, var(--bg-warm), var(--bg-deep));
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+}
+
+.scene {
+  position: relative;
+  perspective: 1800px;
+  perspective-origin: center;
+}
+
+.flip-container {
+  position: relative;
+  width: min(36vw, 420px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(12deg) rotateY(-18deg) rotateZ(-2deg) rotateY(0deg);
+  transition: transform 0.6s ease;
+}
+
+.flip-container.is-flipped {
+  transform: rotateX(12deg) rotateY(-18deg) rotateZ(-2deg) rotateY(180deg);
+}
+
+.record-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.record-card {
+  display: block;
+  background: linear-gradient(135deg, #f8f1e5, #e6d7bb);
+  border: 1px solid rgba(40, 31, 25, 0.08);
+  border-radius: 3px;
+  box-shadow:
+    0 26px 42px var(--shadow),
+    0 10px 18px rgba(0, 0, 0, 0.12);
+}
+
+.record-back {
+  transform: rotateY(180deg);
+  display: block;
+  background: linear-gradient(135deg, #f8f1e5, #e6d7bb);
+  border: 1px solid rgba(40, 31, 25, 0.08);
+  border-radius: 3px;
+  box-shadow:
+    0 26px 42px var(--shadow),
+    0 10px 18px rgba(0, 0, 0, 0.12);
+  padding: 18px;
+  overflow: hidden;
+}
+
+.record-back-art {
+  display: block;
+  width: 100%;
+  height: 55%;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #d9d2c6;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.record-back-tracks {
+  margin: 0.6rem 0 0;
+  padding: 0 0 0 1.1rem;
+  list-style: decimal;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-height: calc(45% - 0.6rem);
+  overflow: auto;
+}
+
+.record-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.06), transparent 14%, transparent 86%, rgba(0,0,0,0.04));
+  pointer-events: none;
+}
+
+.record-card::after {
+  content: "";
+  position: absolute;
+  inset: 14px 12px 12px 14px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(0,0,0,0.04));
+  pointer-events: none;
+}
+
+.record-art {
+  position: absolute;
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+  background: #d9d2c6;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.record-annotation {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  z-index: 2;
+  padding: 0.4rem 0.6rem;
+  background: rgba(27, 22, 18, 0.28);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(1px);
+}
+
+.record-annotation span {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.album-meta {
+  text-align: center;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 700;
+}
+
+#album-year {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .flip-container {
+    width: min(68vw, 360px);
+    transform: rotateX(10deg) rotateY(-12deg) rotateZ(-1deg) rotateY(0deg);
+  }
+
+  .flip-container.is-flipped {
+    transform: rotateX(10deg) rotateY(-12deg) rotateZ(-1deg) rotateY(180deg);
+  }
+}

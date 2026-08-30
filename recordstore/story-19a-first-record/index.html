@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Record Store — First Record</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="Record store prototype">
+      <div class="scene">
+        <div id="flip-container" class="flip-container">
+          <article id="record-card" class="record-card record-face" aria-live="polite">
+            <img id="record-art" class="record-art" alt="Album artwork" />
+            <div class="record-annotation">
+              <span id="album-artist">Kate Bush</span>
+            </div>
+          </article>
+          <article id="record-back" class="record-back record-face" aria-live="polite">
+            <img id="record-back-art" class="record-back-art" alt="Album back cover" />
+            <ul id="record-back-tracks" class="record-back-tracks"></ul>
+          </article>
+        </div>
+      </div>
+      <div id="album-meta" class="album-meta" aria-live="polite">
+        <p class="eyebrow">Selected record</p>
+        <h1 id="album-title">Hounds of Love</h1>
+        <p id="album-year">1985</p>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
