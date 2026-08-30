@@ -14,6 +14,14 @@ ALBUMS = [
     ("Kraftwerk", "The Man-Machine"),
     ("Radiohead", "Kid A"),
     ("Rosalía", "El Mal Querer"),
+    ("A Tribe Called Quest", "Midnight Marauders"),
+    ("The Roots", "Things Fall Apart"),
+    ("Miles Davis", "Bitches Brew"),
+    ("Sun Ra", "Space Is the Place"),
+    ("Bob Marley & The Wailers", "Exodus"),
+    ("Digable Planets", "Reachin' (A New Refutation of Time and Space)"),
+    ("Herbie Hancock", "Head Hunters"),
+    ("Burning Spear", "Marcus Garvey"),
     ("De La Soul", "3 Feet High and Rising"),
     ("Massive Attack", "Mezzanine"),
     ("LCD Soundsystem", "Sound of Silver"),
@@ -22,6 +30,7 @@ ALBUMS = [
     ("Burial", "Untrue"),
     ("J Dilla", "Donuts"),
     ("Fela Kuti", "Zombie"),
+    ("Lee \"Scratch\" Perry & The Upsetters", "Super Ape"),
     ("M.I.A.", "Kala"),
 ]
 

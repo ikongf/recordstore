@@ -35,6 +35,36 @@ const fallbackVerifiedRecords = [
     front: '../data/covers/rosalia-el-mal-querer-front.jpg',
     back: '../data/covers/rosalia-el-mal-querer-back.jpg',
   },
+  {
+    artist: 'A Tribe Called Quest',
+    title: 'Midnight Marauders',
+    front: '../data/covers/a-tribe-called-quest-midnight-marauders-front.jpg',
+    back: '../data/covers/a-tribe-called-quest-midnight-marauders-back.jpg',
+  },
+  {
+    artist: 'The Roots',
+    title: 'Things Fall Apart',
+    front: '../data/covers/the-roots-things-fall-apart-front.jpg',
+    back: '../data/covers/the-roots-things-fall-apart-back.jpg',
+  },
+  {
+    artist: 'Miles Davis',
+    title: 'Bitches Brew',
+    front: '../data/covers/miles-davis-bitches-brew-front.jpg',
+    back: '../data/covers/miles-davis-bitches-brew-back.jpg',
+  },
+  {
+    artist: 'Sun Ra',
+    title: 'Space Is the Place',
+    front: '../data/covers/sun-ra-space-is-the-place-front.jpg',
+    back: '../data/covers/sun-ra-space-is-the-place-back.jpg',
+  },
+  {
+    artist: 'Bob Marley & The Wailers',
+    title: 'Exodus',
+    front: '../data/covers/bob-marley-the-wailers-exodus-front.jpg',
+    back: '../data/covers/bob-marley-the-wailers-exodus-back.jpg',
+  },
 ];
 
 const bin = document.getElementById('bin');
@@ -61,12 +91,18 @@ async function initBin() {
     console.warn('Loading fallback verified records:', err);
   }
 
+  const totalCount = records.length;
+  const stepX = totalCount > 8 ? 44 : 54;
+  const startX = -((totalCount - 1) * stepX) / 2;
+  const rotStep = totalCount > 8 ? 2.1 : 4.4;
+  const startRot = -((totalCount - 1) * rotStep) / 2;
+
   const items = records.map((record, index) => ({
     ...record,
-    x: -140 + index * 54,
-    y: (index % 2 === 0 ? -16 : 14) + (index % 3) * 4,
-    rot: -12 + index * 4.4,
-    scale: 1 - index * 0.015,
+    x: startX + index * stepX,
+    y: (index % 2 === 0 ? -14 : 12) + (index % 3) * 3,
+    rot: startRot + index * rotStep,
+    scale: 1 - (index % 4) * 0.01,
     z: records.length - index,
   }));
 

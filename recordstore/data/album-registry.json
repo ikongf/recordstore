@@ -323,6 +323,197 @@
         "file_size_kb": 106
       },
       "back_resolution": null
+    },
+    {
+      "id": "a-tribe-called-quest-midnight-marauders",
+      "artist": "A Tribe Called Quest",
+      "title": "Midnight Marauders",
+      "year": 1993,
+      "genre": "90s Hip-Hop",
+      "front": "../data/covers/a-tribe-called-quest-midnight-marauders-front.jpg",
+      "back": "../data/covers/a-tribe-called-quest-midnight-marauders-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified US release front + back scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 600,
+        "height": 600,
+        "file_size_kb": 56
+      },
+      "back_resolution": {
+        "width": 1764,
+        "height": 1376,
+        "file_size_kb": 4317
+      }
+    },
+    {
+      "id": "the-roots-things-fall-apart",
+      "artist": "The Roots",
+      "title": "Things Fall Apart",
+      "year": 1999,
+      "genre": "90s Hip-Hop",
+      "front": "../data/covers/the-roots-things-fall-apart-front.jpg",
+      "back": "../data/covers/the-roots-things-fall-apart-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified high-res (2813x2736 front, 3530x2712 back) scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 2813,
+        "height": 2736,
+        "file_size_kb": 1556
+      },
+      "back_resolution": {
+        "width": 3530,
+        "height": 2712,
+        "file_size_kb": 660
+      }
+    },
+    {
+      "id": "miles-davis-bitches-brew",
+      "artist": "Miles Davis",
+      "title": "Bitches Brew",
+      "year": 1970,
+      "genre": "Jazz / Fusion",
+      "front": "../data/covers/miles-davis-bitches-brew-front.jpg",
+      "back": "../data/covers/miles-davis-bitches-brew-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified front + back scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 1000,
+        "height": 1000,
+        "file_size_kb": 746
+      },
+      "back_resolution": {
+        "width": 800,
+        "height": 794,
+        "file_size_kb": 120
+      }
+    },
+    {
+      "id": "sun-ra-space-is-the-place",
+      "artist": "Sun Ra",
+      "title": "Space Is the Place",
+      "year": 1973,
+      "genre": "Jazz / Afrofuturism",
+      "front": "../data/covers/sun-ra-space-is-the-place-front.jpg",
+      "back": "../data/covers/sun-ra-space-is-the-place-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified high-res (2031x1814 front, 2139x1814 back) scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 2031,
+        "height": 1814,
+        "file_size_kb": 676
+      },
+      "back_resolution": {
+        "width": 2139,
+        "height": 1814,
+        "file_size_kb": 532
+      }
+    },
+    {
+      "id": "bob-marley-the-wailers-exodus",
+      "artist": "Bob Marley & The Wailers",
+      "title": "Exodus",
+      "year": 1977,
+      "genre": "Reggae",
+      "front": "../data/covers/bob-marley-the-wailers-exodus-front.jpg",
+      "back": "../data/covers/bob-marley-the-wailers-exodus-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified high-res (3000x3000 front, 700x700 back) scans cached locally from Cover Art Archive",
+      "front_resolution": null,
+      "back_resolution": null
+    },
+    {
+      "id": "digable-planets-reachin",
+      "artist": "Digable Planets",
+      "title": "Reachin' (A New Refutation of Time and Space)",
+      "year": 1993,
+      "genre": "90s Hip-Hop",
+      "front": "../data/covers/digable-planets-reachin-a-new-refutation-of-time-and-space-front.jpg",
+      "back": "../data/covers/digable-planets-reachin-a-new-refutation-of-time-and-space-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified front + back scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 1401,
+        "height": 1401,
+        "file_size_kb": 908
+      },
+      "back_resolution": {
+        "width": 600,
+        "height": 468,
+        "file_size_kb": 168
+      }
+    },
+    {
+      "id": "herbie-hancock-head-hunters",
+      "artist": "Herbie Hancock",
+      "title": "Head Hunters",
+      "year": 1973,
+      "genre": "Jazz / Funk",
+      "front": "../data/covers/herbie-hancock-head-hunters-front.jpg",
+      "back": "../data/covers/herbie-hancock-head-hunters-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified front + back scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 1500,
+        "height": 1500,
+        "file_size_kb": 439
+      },
+      "back_resolution": {
+        "width": 500,
+        "height": 500,
+        "file_size_kb": 110
+      }
+    },
+    {
+      "id": "burning-spear-marcus-garvey",
+      "artist": "Burning Spear",
+      "title": "Marcus Garvey",
+      "year": 1975,
+      "genre": "Reggae",
+      "front": "../data/covers/burning-spear-marcus-garvey-front.jpg",
+      "back": "../data/covers/burning-spear-marcus-garvey-back.jpg",
+      "has_front_art": true,
+      "has_back_art": true,
+      "is_bin_eligible": true,
+      "notes": "Verified high-res (2000x2000 front, 2000x1550 back) scans cached locally from Cover Art Archive",
+      "front_resolution": {
+        "width": 2000,
+        "height": 2000,
+        "file_size_kb": 763
+      },
+      "back_resolution": {
+        "width": 2000,
+        "height": 1550,
+        "file_size_kb": 549
+      }
+    },
+    {
+      "id": "lee-scratch-perry-super-ape",
+      "artist": "Lee \"Scratch\" Perry & The Upsetters",
+      "title": "Super Ape",
+      "year": 1976,
+      "genre": "Reggae / Dub",
+      "front": null,
+      "back": null,
+      "has_front_art": false,
+      "has_back_art": false,
+      "is_bin_eligible": false,
+      "notes": "No verified release with both front+back art found yet on CAA",
+      "front_resolution": null,
+      "back_resolution": null
     }
   ]
 }

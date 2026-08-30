@@ -54,6 +54,27 @@ Completed Story 19B subtask 2 (Pull-forward + 3D flip + Return to bin) across al
   - Implemented responsive CSS clamp sizing and CSS custom property breakpoints (`--pulled-scale`, `--pulled-z`) so the focal record scales generously across both narrow panels (~85% width) and wide desktop displays while preserving natural sleeve overlap in the crate.
   - Added cache-busting version tags to HTML imports to ensure immediate refresh without stale browser cache.
 
+### 2026-08-30, 17:15 local — Copilot
+- **Evaluated 10 New Discovery Candidates for Complete Artwork**:
+  - Politeness delays (2–3s) and local-cache-first checks enforced to avoid API rate limits / 503s.
+  - **8 PASSED (Verified Front + Back cached locally in HD)**:
+    1. *A Tribe Called Quest — Midnight Marauders* (1993) [Front + Back]
+    2. *The Roots — Things Fall Apart* (1999) [Front 2813×2736, Back 3530×2712]
+    3. *Miles Davis — Bitches Brew* (1970) [Front 1000×1000, Back 800×794]
+    4. *Sun Ra — Space Is the Place* (1973) [Front 2031×1814, Back 2139×1814]
+    5. *Bob Marley & The Wailers — Exodus* (1977) [Front 3000×3000, Back 700×700]
+    6. *Digable Planets — Reachin' (A New Refutation of Time and Space)* (1993) [Front 1401×1401, Back 600×468]
+    7. *Herbie Hancock — Head Hunters* (1973) [Front 1500×1500, Back 500×500]
+    8. *Burning Spear — Marcus Garvey* (1975) [Front 2000×2000, Back 2000×1550]
+  - **2 FAILED (Excluded from active bins to preserve UX)**:
+    - *Lee "Scratch" Perry & The Upsetters — Super Ape* (No release with both front+back on CAA)
+    - *Fela Kuti — Zombie* (No release with verified back cover on CAA)
+- **Expanded Bin 1 to 11 Curated Records**:
+  - Integrated 5 newly verified cornerstone albums across 90s Hip-Hop, Jazz/Fusion, Afrofuturism, and Reggae alongside the initial 6 albums into Bin 1.
+  - Placed the remaining 3 verified albums into Bin 2 (*Discovery Archive*).
+  - Dynamically tuned rack step spacing (`stepX: 44px`, `rotStep: 2.1deg`) and pointer-events hit-testing for natural overlapping and click accessibility across all 11 sleeves.
+
+
 
 
 
