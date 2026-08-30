@@ -1,0 +1,171 @@
+:root {
+  --bg-warm: #efe7d8;
+  --bg-deep: #d7c4a2;
+  --ink: #1d1a19;
+  --muted: rgba(29, 26, 25, 0.72);
+  --paper: #f4efe8;
+  --shadow: rgba(48, 30, 15, 0.26);
+  --bin-wood: #8a6844;
+  --bin-wood-dark: #61472d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.34), transparent 24%), linear-gradient(180deg, var(--bg-warm), var(--bg-deep));
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  width: min(100%, 1200px);
+  padding: 2rem 1.5rem 3rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-weight: 700;
+}
+
+.bin-scene {
+  position: relative;
+  height: min(54vw, 540px);
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  perspective: 1800px;
+}
+
+.bin-rack {
+  position: absolute;
+  bottom: 42px;
+  width: min(92vw, 980px);
+  height: 118px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(0,0,0,0.06)), linear-gradient(180deg, var(--bin-wood), var(--bin-wood-dark));
+  box-shadow: inset 0 12px 20px rgba(255,255,255,0.1), inset 0 -18px 22px rgba(42,28,17,0.28), 0 22px 34px rgba(39, 30, 22, 0.22);
+  transform: rotateX(68deg);
+}
+
+.bin {
+  position: relative;
+  width: min(92vw, 1020px);
+  height: min(44vw, 420px);
+  min-height: 220px;
+  padding: 0 24px;
+  transform: rotateX(12deg) rotateY(-8deg);
+}
+
+.record-sleeve {
+  --x: 0px;
+  --y: 0px;
+  --rot: 0deg;
+  --scale: 1;
+  --z: 1;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(120px, 12vw, 170px);
+  aspect-ratio: 0.96;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(40, 31, 25, 0.12);
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(0,0,0,0.04));
+  box-shadow: 0 18px 18px rgba(36, 26, 18, 0.14), 0 4px 10px rgba(27, 21, 18, 0.12);
+  transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 50%), 0) rotate(var(--rot)) scale(var(--scale));
+  z-index: var(--z);
+}
+
+.record-sleeve::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.08), transparent 18%, transparent 82%, rgba(0,0,0,0.04));
+}
+
+.record-sleeve::after {
+  content: "";
+  position: absolute;
+  inset: 12px 10px 10px 12px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(0,0,0,0.05));
+  pointer-events: none;
+}
+
+.record-cover {
+  position: absolute;
+  inset: 18px 16px 34px 16px;
+  border-radius: 2px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+.record-label {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.34rem 0.42rem;
+  border-radius: 3px;
+  background: rgba(16, 16, 16, 0.26);
+  backdrop-filter: blur(1px);
+}
+
+.record-label strong,
+.record-label span {
+  display: block;
+  line-height: 1.1;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.22);
+}
+
+.record-label strong {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+}
+
+.record-label span {
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+
+@media (max-width: 700px) {
+  .record-sleeve {
+    width: 112px;
+  }
+}
