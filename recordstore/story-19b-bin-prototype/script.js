@@ -66,7 +66,7 @@ async function initBin() {
     x: -160 + index * 64,
     y: (index % 2 === 0 ? -18 : 16) + (index % 3) * 4,
     rot: -12 + index * 4.4,
-    scale: 1 - index * 0.015,
+    scale: 0.32 - index * 0.005,
     z: records.length - index,
   }));
 
