@@ -1,0 +1,74 @@
+Story 19B — The First Real Record Bin
+
+User story
+
+As a visitor, I want to browse through a physical-looking bin of records so that I can discover an album without already knowing what I'm looking for.
+
+Build:
+
+One bin.
+The same album from yesterday plus 11 additional real albums from our curated first 12.
+Records displayed overlapping horizontally, like sleeves in an actual record bin.
+User can drag/flick horizontally through them.
+Records should have slight variation in position/angle/depth rather than looking perfectly tiled.
+Clicking a record brings it forward.
+The selected record can still perform yesterday's front → back flip.
+User can return it to the bin and continue browsing.
+
+Do NOT build:
+
+a card grid
+a standard carousel with arrows
+recommendations
+search
+accounts
+playlists
+AI
+ratings
+notes
+aisles
+a full store
+mobile optimization
+The important acceptance test
+
+Don't ask:
+
+"Does the carousel work?"
+
+Ask:
+
+"Do I instinctively want to flip through the next record?"
+
+That's the product test.
+
+An unusually strong visual instruction:
+
+The records are physical objects in a bin, not UI cards. Prioritize the illusion of depth, overlap, scale, inertia, and tactile interaction. Avoid standard web-carousel patterns. The user should feel like they are browsing sleeves with their hand.
+
+sub tasks to break it up due to few tokens left:
+1
+Static overlapping bin (placeholder art)
+Duplicate yesterday's single record 12 times in a horizontal row, each with a randomized rotation and vertical/z offset so they read as an overlapping bin, not a tiled grid. No drag, no click yet — just look at it. Verify: it looks like a physical bin of sleeves, not 12 identical cards.
+2
+Click-to-pull-forward, reusing yesterday's flip
+Add click-to-select on any record: clicking brings it forward using the same pull-forward transform pattern from the flip work, and yesterday's flip still works on it. No drag/scroll yet — prove the bin-to-record handoff works in isolation first.
+3
+Direct drag (no physics yet)
+Add basic horizontal drag that directly tracks finger/mouse movement 1:1 to shift which records are in focus — no momentum, no easing, just direct positional tracking. Verify: dragging left/right moves through the bin predictably.
+4
+Swap in real album data
+Swap the 12 placeholder duplicates for the real per-album art once the coverage script results are in — pure data swap, no layout/interaction code should need to change if step 1 was built generically.
+5
+Add flick/inertia (stretch, cut if tight on tokens)
+Only once 1–4 work: add velocity-based momentum/deceleration to the drag so it flicks and settles like a real bin. Treat this as optional polish — if tokens run out here, you still have a fully working, testable bin.
+
+Revised 6 albums to test first:
+Talking Heads — Remain in Light
+Björk — Homogenic
+De La Soul — 3 Feet High and Rising
+Massive Attack — Mezzanine
+LCD Soundsystem — Sound of Silver
+Little Simz — Sometimes I Might Be Introvert
+
+Reminder:
+check the local cache for front and back cover art and other art first. If you fetch art from the Internet, cache it.

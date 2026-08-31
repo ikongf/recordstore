@@ -74,6 +74,17 @@ Completed Story 19B subtask 2 (Pull-forward + 3D flip + Return to bin) across al
   - Placed the remaining 3 verified albums into Bin 2 (*Discovery Archive*).
   - Dynamically tuned rack step spacing (`stepX: 44px`, `rotStep: 2.1deg`) and pointer-events hit-testing for natural overlapping and click accessibility across all 11 sleeves.
 
+### 2026-08-30, 21:30 local — Copilot
+- **Documented Architecture & Next Phase Specs**:
+  - Created [recordstore/listening-station-epic.md](recordstore/listening-station-epic.md): specifies non-intrusive ambient "shop turntable" audio playback, pre-cached preview snippets, and Web Audio tactile sound FX (needle drop, surface static).
+  - Created [recordstore/story-19c-carousel.md](recordstore/story-19c-carousel.md): specifies Story 19C continuous horizontal glide / Cover Flow crate mechanic to effortlessly support 20–100+ albums per bin with momentum physics, dynamic center focal orientation, and optional light sound effects.
+  - Committed all product vision, context primer, and spec documents in [recordstore/](recordstore/).
+- **GitHub Pages Remote Deployment**:
+  - Configured remote repository at `https://github.com/ikongf/recordstore.git`.
+  - Pushed main branch including all 92MB of local high-resolution artwork and JSON catalogs.
+  - Verified static client-side readiness (zero runtime external API dependencies) for external user testing.
+
+
 
 
 
