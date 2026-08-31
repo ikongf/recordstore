@@ -102,3 +102,10 @@ Evidence collection
 EVENT
   ↓
 IFTTT TYPE ACTION such as publishing somewhere
+
+## Session Notes (2026-08-30 Personal Topic Monitor)
+
+- The product is now framed as one shared information pipeline with two outputs: **Monitor mode** answers "What happened that matters to me?" in a daily digest; **Trend Radar mode** answers "What is changing over time?" from the same retained evidence.
+- Architecture rule: ingest once, cache raw source data locally, normalize/deduplicate/tag it, then reuse the topic corpus for relevance filtering, clustering, monitor digests, and historical trend analysis. Trend detection should not need additional crawling or API calls.
+- Topic-specific concerns belong in reusable topic profiles: included and excluded concepts, priority themes, geography, source preferences, relevance questions, and digest preferences. Connectors, caching, normalization, deduplication, classification outcomes, clustering, and reporting remain shared platform capabilities.
+- First monitor epic: **Data Center Monitor**. The immediate next task is a small source-access check, starting with one specialist RSS/API source, before implementation. Preserve raw cache records before any later LLM relevance pass.

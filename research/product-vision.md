@@ -27,6 +27,23 @@ Example: Aggregate street style and fashion blog posts from Tokyo, Paris, Milan,
 - Early-stage trends are valuable for: content creation, investment/retail decisions, cultural insight
 - The *data/pipeline* is the durable asset, not the LLM wrapper
 
+## Unified Monitor + Trend Product
+
+Trend Radar is one mode of a broader personal-topic-monitor product. Both modes share a source-aware, locally cached corpus:
+
+```text
+topic profile + sources
+	-> fetch and cache raw items
+	-> normalize, deduplicate, classify, and cluster
+	-> retained topic corpus
+		-> Monitor: "What happened?"
+		-> Trend Radar: "What is changing?"
+```
+
+Monitor mode can surface an important one-off event, while Trend Radar requires enough history to establish recurrence or acceleration. The same cached records support both outputs; a later trend-analysis pass should not require additional web crawling or API calls.
+
+Topics configure their own concepts, exclusions, priority themes, geography, source choices, and relevance questions. The collection, cache, normalization, deduplication, classification, clustering, and reporting layers are reusable across domains.
+
 ## V0 Critique
 
 V0 (fashion/beauty, 3 mixed RSS feeds) proved the **pipeline** works end-to-end, but was too generic:
